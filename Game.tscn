@@ -1,0 +1,447 @@
+[gd_scene load_steps=23 format=2]
+
+[ext_resource path="res://Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://fonts/Xolonium-Regular.ttf" type="DynamicFontData" id=2]
+[ext_resource path="res://Game.gd" type="Script" id=3]
+[ext_resource path="res://art/gameover.wav" type="AudioStream" id=4]
+[ext_resource path="res://art/House In a Forest Loop.ogg" type="AudioStream" id=5]
+[ext_resource path="res://art/pixel_bg.jpg" type="Texture" id=6]
+[ext_resource path="res://art/volIcon.png" type="Texture" id=7]
+[ext_resource path="res://art/notes_50dp_FFFFFF_FILL0_wght400_GRAD0_opsz48.png" type="Texture" id=8]
+[ext_resource path="res://art/exit_icon.PNG" type="Texture" id=9]
+[ext_resource path="res://art/katana2.PNG" type="Texture" id=10]
+[ext_resource path="res://art/volIcon2.png" type="Texture" id=11]
+
+[sub_resource type="Curve2D" id=1]
+_data = {
+"points": PoolVector2Array( 0, 0, 0, 0, 0, -8, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 483.687, 354.026, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 712, 0, 0, 0, 0, 0, -8 )
+}
+
+[sub_resource type="DynamicFont" id=2]
+size = 40
+outline_size = 2
+outline_color = Color( 0.890196, 0.647059, 0.0745098, 1 )
+font_data = ExtResource( 2 )
+
+[sub_resource type="DynamicFont" id=3]
+size = 50
+font_data = ExtResource( 2 )
+
+[sub_resource type="DynamicFont" id=4]
+size = 50
+outline_size = 3
+outline_color = Color( 0.94902, 0.960784, 0.156863, 1 )
+font_data = ExtResource( 2 )
+
+[sub_resource type="DynamicFont" id=5]
+size = 50
+outline_size = 3
+outline_color = Color( 0.94902, 0.960784, 0.156863, 1 )
+font_data = ExtResource( 2 )
+
+[sub_resource type="DynamicFont" id=6]
+size = 40
+outline_size = 2
+outline_color = Color( 0.890196, 0.647059, 0.0745098, 1 )
+font_data = ExtResource( 2 )
+
+[sub_resource type="DynamicFont" id=7]
+size = 40
+outline_size = 3
+outline_color = Color( 0.886275, 0.87451, 0.0823529, 1 )
+font_data = ExtResource( 2 )
+
+[sub_resource type="DynamicFont" id=8]
+size = 20
+outline_size = 1
+outline_color = Color( 0.870588, 0.74902, 0.0941176, 1 )
+font_data = ExtResource( 2 )
+
+[sub_resource type="DynamicFont" id=9]
+size = 20
+font_data = ExtResource( 2 )
+
+[sub_resource type="DynamicFont" id=10]
+size = 20
+outline_size = 1
+outline_color = Color( 0.921569, 0.768627, 0.0666667, 1 )
+font_data = ExtResource( 2 )
+
+[sub_resource type="DynamicFont" id=11]
+size = 40
+outline_size = 2
+outline_color = Color( 0.882353, 0.811765, 0.0705882, 1 )
+font_data = ExtResource( 2 )
+
+[node name="Game" type="Node2D"]
+script = ExtResource( 3 )
+
+[node name="ShakeCam" type="Camera2D" parent="."]
+position = Vector2( 243, 356 )
+current = true
+drag_margin_left = 0.0
+drag_margin_top = 0.0
+drag_margin_right = 0.0
+drag_margin_bottom = 0.0
+
+[node name="TextureRect" type="TextureRect" parent="."]
+margin_left = -19.0
+margin_top = -107.0
+margin_right = 754.0
+margin_bottom = 1312.0
+rect_scale = Vector2( 0.676138, 0.644025 )
+mouse_filter = 2
+texture = ExtResource( 6 )
+stretch_mode = 6
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+position = Vector2( 88, 352 )
+
+[node name="EnemyPath" type="Path2D" parent="."]
+curve = SubResource( 1 )
+
+[node name="EnemySpawnLocation" type="PathFollow2D" parent="EnemyPath"]
+position = Vector2( 0, -8 )
+rotation = 0.0166653
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="ScoreTimer" type="Timer" parent="."]
+
+[node name="Enemys" type="Node2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Start" type="Button" parent="CanvasLayer"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -116.0
+margin_top = -297.0
+margin_right = 121.0
+margin_bottom = -216.0
+custom_colors/font_color = Color( 0.862745, 0.0823529, 0.0823529, 1 )
+custom_colors/font_color_hover = Color( 0.0941176, 0.0705882, 0.8, 1 )
+custom_colors/font_color_pressed = Color( 0.105882, 0.843137, 0.133333, 1 )
+custom_fonts/font = SubResource( 2 )
+text = "START"
+
+[node name="Score" type="Label" parent="CanvasLayer"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -93.0
+margin_bottom = 61.0
+custom_fonts/font = SubResource( 3 )
+text = "0"
+align = 1
+
+[node name="HighScore" type="Label" parent="CanvasLayer"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -238.0
+margin_top = 58.0
+margin_right = 239.0
+margin_bottom = 125.0
+custom_colors/font_color = Color( 0.862745, 0.0705882, 0.0705882, 1 )
+custom_colors/font_outline_modulate = Color( 0.803922, 0.705882, 0.705882, 1 )
+custom_colors/font_color_shadow = Color( 0.835294, 0.698039, 0.698039, 1 )
+custom_fonts/font = SubResource( 4 )
+text = "HighScore : 0"
+align = 1
+
+[node name="Dodge" type="Label" parent="CanvasLayer"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -239.0
+margin_top = 129.0
+margin_right = 244.0
+margin_bottom = 318.0
+custom_colors/font_color = Color( 0.176471, 0.172549, 0.203922, 1 )
+custom_colors/font_outline_modulate = Color( 0.705882, 0.678431, 0.678431, 1 )
+custom_colors/font_color_shadow = Color( 0.862745, 0.803922, 0.803922, 1 )
+custom_fonts/font = SubResource( 5 )
+text = "DODGE
+THE
+weapons !"
+align = 1
+uppercase = true
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+margin_left = 123.0
+margin_top = 535.0
+margin_right = 360.0
+margin_bottom = 611.0
+custom_colors/font_color_disabled = Color( 0.827451, 0.0941176, 0.0941176, 1 )
+custom_colors/font_color = Color( 0.85098, 0.0745098, 0.0745098, 1 )
+custom_colors/font_color_hover = Color( 0.0941176, 0.0705882, 0.8, 1 )
+custom_colors/font_color_pressed = Color( 0.105882, 0.843137, 0.133333, 1 )
+custom_fonts/font = SubResource( 6 )
+text = "BACK"
+
+[node name="playerhit" type="Label" parent="CanvasLayer"]
+visible = false
+margin_left = 100.0
+margin_top = 160.0
+margin_right = 376.0
+margin_bottom = 261.0
+custom_colors/font_color = Color( 0.776471, 0.0705882, 0.0705882, 1 )
+custom_colors/font_outline_modulate = Color( 0.890196, 0.796078, 0.796078, 1 )
+custom_fonts/font = SubResource( 7 )
+text = "player hit!
+gameover"
+autowrap = true
+uppercase = true
+
+[node name="playerhit2" type="Label" parent="CanvasLayer"]
+visible = false
+margin_left = 100.0
+margin_top = 160.0
+margin_right = 376.0
+margin_bottom = 261.0
+custom_colors/font_color = Color( 0.776471, 0.0705882, 0.0705882, 1 )
+custom_colors/font_outline_modulate = Color( 0.890196, 0.796078, 0.796078, 1 )
+custom_fonts/font = SubResource( 7 )
+text = "player hit!"
+autowrap = true
+uppercase = true
+
+[node name="Dodge2" type="Label" parent="CanvasLayer"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -242.0
+margin_top = 178.0
+margin_right = 241.0
+margin_bottom = 367.0
+custom_colors/font_color = Color( 0.176471, 0.172549, 0.203922, 1 )
+custom_colors/font_outline_modulate = Color( 0.705882, 0.678431, 0.678431, 1 )
+custom_colors/font_color_shadow = Color( 0.862745, 0.803922, 0.803922, 1 )
+custom_fonts/font = SubResource( 5 )
+text = "get ready!"
+align = 1
+uppercase = true
+
+[node name="lives" type="Label" parent="CanvasLayer"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -175.0
+margin_top = 292.0
+margin_right = 186.0
+margin_bottom = 472.0
+custom_colors/font_color = Color( 0.176471, 0.172549, 0.203922, 1 )
+custom_colors/font_outline_modulate = Color( 0.705882, 0.678431, 0.678431, 1 )
+custom_colors/font_color_shadow = Color( 0.862745, 0.803922, 0.803922, 1 )
+custom_fonts/font = SubResource( 5 )
+align = 1
+autowrap = true
+uppercase = true
+
+[node name="Button2" type="Button" parent="CanvasLayer"]
+visible = false
+anchor_right = 0.094
+anchor_bottom = 0.06
+margin_left = 5.0
+margin_top = 4.0
+margin_right = -0.120003
+margin_bottom = 0.799999
+icon = ExtResource( 8 )
+icon_align = 1
+expand_icon = true
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+pause_mode = 2
+visible = false
+anchor_left = 0.5
+anchor_top = 0.393056
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -177.0
+margin_top = -117.0
+margin_right = 185.0
+margin_bottom = 251.0
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Button3" type="Button" parent="CanvasLayer/Panel"]
+anchor_left = 0.503
+anchor_top = 0.41
+anchor_right = 0.503
+anchor_bottom = 0.41
+margin_left = -161.086
+margin_top = -44.45
+margin_right = 154.914
+margin_bottom = 10.55
+custom_colors/font_color = Color( 0.839216, 0.101961, 0.101961, 1 )
+custom_colors/font_color_hover = Color( 0.933333, 0.933333, 0.933333, 1 )
+custom_fonts/font = SubResource( 8 )
+text = "RESTART"
+expand_icon = true
+
+[node name="Button4" type="Button" parent="CanvasLayer/Panel"]
+anchor_left = 0.5
+anchor_top = 0.52
+anchor_right = 0.5
+anchor_bottom = 0.52
+margin_left = -160.0
+margin_top = -9.39999
+margin_right = 156.0
+margin_bottom = 43.6
+custom_colors/font_color = Color( 0.839216, 0.101961, 0.101961, 1 )
+custom_colors/font_color_hover = Color( 0.933333, 0.933333, 0.933333, 1 )
+custom_fonts/font = SubResource( 8 )
+text = "EXIT"
+expand_icon = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel"]
+anchor_left = 0.494
+anchor_top = 0.622
+anchor_right = 0.494
+anchor_bottom = 0.622
+margin_left = -82.828
+margin_top = 12.104
+margin_right = 83.172
+margin_bottom = 38.104
+custom_colors/font_color = Color( 0.929412, 0.0627451, 0.0627451, 1 )
+custom_fonts/font = SubResource( 9 )
+text = "volume"
+align = 1
+autowrap = true
+clip_text = true
+uppercase = true
+
+[node name="buttonExit" type="Button" parent="CanvasLayer/Panel"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -32.0
+margin_bottom = 29.0
+icon = ExtResource( 9 )
+expand_icon = true
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="CanvasLayer/Panel"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -100.0
+margin_top = -35.0
+margin_right = 100.0
+margin_bottom = 35.0
+dialog_text = "Do You Really Want to Exit?"
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Panel"]
+margin_left = 13.0
+margin_top = 316.0
+margin_right = 210.0
+margin_bottom = 332.0
+rect_scale = Vector2( 1.5, 1.8 )
+max_value = 1.5
+step = 0.001
+value = 1.5
+
+[node name="Menu" type="Button" parent="CanvasLayer/Panel"]
+anchor_left = 0.0693757
+anchor_top = 0.839913
+anchor_right = 0.184762
+anchor_bottom = 0.93863
+margin_left = -0.114002
+margin_top = -0.0880127
+margin_right = 0.115997
+margin_bottom = -1.41602
+icon = ExtResource( 7 )
+icon_align = 1
+expand_icon = true
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="resume" type="Button" parent="CanvasLayer/Panel"]
+margin_left = 20.0
+margin_top = 52.0
+margin_right = 337.0
+margin_bottom = 108.0
+custom_colors/font_color = Color( 0.662745, 0.0431373, 0.0431373, 1 )
+custom_fonts/font = SubResource( 10 )
+text = "RESUME"
+
+[node name="Button" type="Button" parent="CanvasLayer/Panel"]
+anchor_left = 0.842541
+anchor_top = 0.683146
+anchor_right = 0.842541
+anchor_bottom = 0.683146
+margin_right = 52.0
+margin_bottom = 46.0
+icon = ExtResource( 11 )
+flat = true
+clip_text = true
+icon_align = 1
+expand_icon = true
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="newHighScore" type="Label" parent="CanvasLayer"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -211.0
+margin_top = -3.0
+margin_right = 156.0
+margin_bottom = 57.0
+custom_colors/font_color = Color( 0.835294, 0.0941176, 0.0941176, 1 )
+custom_colors/font_color_shadow = Color( 0.282353, 0.239216, 0.239216, 1 )
+custom_fonts/font = SubResource( 11 )
+text = "New High Score :"
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 5 )
+volume_db = 2.5
+
+[node name="Death" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 4 )
+volume_db = 3.5
+
+[node name="health_bar" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="health_bar"]
+margin_left = 72.0
+margin_top = -45.0
+margin_right = 4841.0
+margin_bottom = 2200.0
+rect_scale = Vector2( 0.07, 0.07 )
+
+[node name="TextureRect" type="TextureRect" parent="health_bar/HBoxContainer"]
+margin_right = 1587.0
+margin_bottom = 2245.0
+texture = ExtResource( 10 )
+
+[node name="TextureRect2" type="TextureRect" parent="health_bar/HBoxContainer"]
+margin_left = 1591.0
+margin_right = 3178.0
+margin_bottom = 2245.0
+texture = ExtResource( 10 )
+
+[node name="TextureRect3" type="TextureRect" parent="health_bar/HBoxContainer"]
+margin_left = 3182.0
+margin_right = 4769.0
+margin_bottom = 2245.0
+texture = ExtResource( 10 )
+
+[connection signal="body_entered" from="Player" to="." method="_on_Player_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_ScoreTimer_timeout"]
+[connection signal="pressed" from="CanvasLayer/Start" to="." method="_on_Start_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_Button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Panel/Button3" to="." method="_on_Button3_pressed"]
+[connection signal="pressed" from="CanvasLayer/Panel/Button4" to="." method="_on_Button4_pressed"]
+[connection signal="confirmed" from="CanvasLayer/Panel/ConfirmationDialog" to="." method="_on_ConfirmationDialog_confirmed"]
+[connection signal="value_changed" from="CanvasLayer/Panel/HSlider" to="." method="_on_HSlider_value_changed"]
+[connection signal="pressed" from="CanvasLayer/Panel/Menu" to="." method="_on_Menu_pressed"]
+[connection signal="pressed" from="CanvasLayer/Panel/resume" to="." method="_on_resume_pressed"]
